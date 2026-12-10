@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#f5dbe8" />
+        <meta name="description" content="A little universe of memories." />
+        <title>A year in orbit</title>
+        <link rel="icon" href="data:," />
+        <link rel="stylesheet" href="/static/css/site.css" />
+        <link rel="stylesheet" href="/static/css/finale.css" />
+    </head>
+    <body>
+        <canvas id="scene-canvas" aria-hidden="true"></canvas>
+        <main id="app" data-view="entry">
+            <section
+                id="view-entry"
+                data-view="entry"
+                aria-labelledby="entry-heading"
+            >
+                <div class="corner-mark" aria-hidden="true">
+                    <span class="brand-text" data-copy="wordmark"></span>
+                    <span class="brand-mark">✳</span>
+                </div>
+                <div class="entry-content">
+                    <p class="eyebrow" data-copy="years"></p>
+                    <h1 id="entry-heading"></h1>
+                    <p id="entry-body" class="entry-body"></p>
+                    <button
+                        id="hold-button"
+                        class="hold-button"
+                        type="button"
+                        aria-describedby="hold-hint"
+                    >
+                        <span id="hold-label"></span>
+                    </button>
+                    <p id="hold-hint" class="hold-hint"></p>
+                </div>
+                <div class="entry-bottom" aria-hidden="true">
+                    <span data-copy="archive"></span>
+                </div>
+            </section>
+            <section
+                id="view-hub"
+                data-view="hub"
+                aria-labelledby="hub-heading"
+                hidden
+                inert
+            >
+                <div
+                    id="hub-scroll"
+                    tabindex="0"
+                    aria-label="Scroll through the months"
+                >
+                    <div id="hub-track">
+                        <div id="hub-stage">
+                            <canvas
+                                id="spine-atmosphere"
+                                aria-hidden="true"
+                            ></canvas>
+                            <header class="hub-header">
+                                <h1 id="hub-heading"></h1>
+                                <p id="hub-body"></p>
+                            </header>
+                            <div id="month-nodes"></div>
+                            <div class="hub-index" aria-hidden="true">
+                                <span data-copy="selectedMemory"></span
+                                ><strong id="hub-active-month"></strong>
+                            </div>
+                            <button
+                                id="exit-button"
+                                class="pill-button exit-button"
+                                type="button"
+                                hidden
+                            >
+                                <span id="exit-label"></span>
+                            </button>
+                            <div
+                                class="hub-instruction"
+                                data-copy="scrollToTravel"
+                                aria-hidden="true"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section
+                id="view-month"
+                data-view="month"
+                aria-labelledby="board-heading"
+                hidden
+                inert
+            >
+                <div id="month-scroll">
+                    <div class="board-topbar">
+                        <span data-copy="memoryIndex"></span>
+                        <button
+                            id="return-button"
+                            class="pill-button"
+                            type="button"
+                        >
+                            <span id="return-label"></span>
+                        </button>
+                    </div>
+                    <header class="board-header">
+                        <h1 id="board-heading"></h1>
+                        <p id="board-intro"></p>
+                    </header>
+                    <div id="board-content"></div>
+                    <footer class="board-footer" data-copy="archive"></footer>
+                </div>
+            </section>
+            <section
+                id="view-finale"
+                data-view="finale"
+                aria-labelledby="finale-heading"
+                hidden
+                inert
+            >
+                <div
+                    id="finale-scroll"
+                    tabindex="0"
+                    aria-label="Scroll to unroll the letter"
+                    aria-describedby="finale-hint"
+                >
+                    <div id="finale-track">
+                        <div id="finale-stage">
+                            <div class="finale-heading">
+                                <h1 id="finale-heading"></h1>
+                            </div>
+                            <p id="finale-hint"></p>
+                            <article id="parchment">
+                                <div class="paper-inner">
+                                    <p
+                                        class="paper-kicker"
+                                        data-copy="letterHeading"
+                                    ></p>
+                                    <div id="letter-text"></div>
+                                    <p
+                                        class="paper-signature"
+                                        data-copy="signature"
+                                    ></p>
+                                </div>
+                            </article>
+                            <div id="paper-roll" aria-hidden="true"></div>
+                            <canvas
+                                id="fire-canvas"
+                                aria-hidden="true"
+                            ></canvas>
+                            <p
+                                id="finale-status"
+                                class="sr-only"
+                                aria-live="polite"
+                            ></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <button
+            id="mute-button"
+            class="mute-button"
+            type="button"
+            aria-label="Mute audio"
+        >
+            <span data-copy="sound"></span>
+            <span id="mute-icon" aria-hidden="true">◖))</span>
+        </button>
+        <div id="transition-veil" aria-hidden="true"></div>
+        <script type="module" src="/static/js/app.js"></script>
+    </body>
+</html>

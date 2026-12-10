@@ -1,0 +1,177 @@
+/* Parchment and cylinder use the same local grain; gradients retain a complete
+   paper surface if the optional raster is unavailable. */
+#parchment {
+    position: absolute;
+    top: 9%;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 82%;
+    width: min(52%, 560px);
+    overflow: hidden;
+    color: #49362a;
+    background-color: #cda97a;
+    background-image:
+        radial-gradient(ellipse at 23% 18%, #ffeecb9c, transparent 54%),
+        radial-gradient(ellipse at 75% 82%, #87552d30, transparent 45%),
+        repeating-linear-gradient(
+            173deg,
+            transparent 0 22px,
+            #6845220d 23px,
+            #fff4d111 25px,
+            transparent 28px
+        ),
+        url('/static/media/parchment-grain.png'),
+        repeating-linear-gradient(83deg, #6d4b2c0c 0 1px, transparent 1px 6px);
+    background-size: auto, auto, auto, cover, auto;
+    box-shadow:
+        inset 0 0 42px #79502c66,
+        0 20px 38px #0008;
+    clip-path: var(--paper-clip, inset(0 0 100% 0));
+}
+#parchment::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            #6d47233d,
+            transparent 4%,
+            transparent 96%,
+            #7049223d
+        ),
+        linear-gradient(
+            169deg,
+            transparent 34%,
+            #6945220c 35%,
+            #fff5da24 35.3%,
+            transparent 36%
+        ),
+        linear-gradient(
+            8deg,
+            transparent 66%,
+            #60452b12 66.3%,
+            #fff7db24 66.6%,
+            transparent 67%
+        );
+}
+.paper-inner {
+    position: relative;
+    padding: clamp(25px, 5vw, 70px);
+    height: 100%;
+    overflow: hidden;
+}
+#view-finale[data-letter-open] .paper-inner {
+    overflow: auto;
+}
+.paper-kicker {
+    font-size: 0.96rem;
+    letter-spacing: 0.045em;
+}
+.paper-inner #letter-text {
+    font-size: clamp(1rem, 1.55vw, 1.25rem);
+    line-height: 1.55;
+}
+.paper-signature {
+    font-size: 1.28rem;
+}
+#paper-roll {
+    position: absolute;
+    left: 50%;
+    top: var(--roll-y, 9%);
+    width: min(53%, 572px);
+    height: var(--roll-size, 40px);
+    transform: translate(-50%, -50%) rotate(var(--roll-tilt, 0deg));
+    border-radius: 3.5% / 50%;
+    background-color: #c9a477;
+    background-image:
+        linear-gradient(
+            to bottom,
+            #73502f99 0%,
+            #f6dfb3aa 20%,
+            #e1be8d88 43%,
+            #9d744caa 78%,
+            #50351fbb 100%
+        ),
+        url('/static/media/parchment-grain.png'),
+        repeating-linear-gradient(175deg, #8c60352a 0 1px, #e5c99940 2px 5px);
+    background-size:
+        auto,
+        100% 140px,
+        auto;
+    background-position:
+        center,
+        center var(--roll-grain, 0px),
+        center;
+    box-shadow:
+        inset 0 3px 4px #fbe7c0a0,
+        inset 0 -5px 6px #58351f66,
+        0 8px 13px #140d0a99;
+    z-index: 2;
+    pointer-events: none;
+}
+#paper-roll::before,
+#paper-roll::after {
+    content: '';
+    position: absolute;
+    top: 6%;
+    width: 3.1%;
+    height: 88%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        ellipse at center,
+        #75502f 0 8%,
+        #c7a172 11% 21%,
+        #89613b 24% 29%,
+        #dec091 31% 39%
+    );
+    box-shadow: 1px 1px 4px #442815a0;
+}
+#paper-roll::before {
+    left: -0.8%;
+}
+#paper-roll::after {
+    right: -0.8%;
+}
+#view-finale[data-burning] #finale-scroll {
+    overflow-y: hidden;
+    touch-action: none;
+}
+#view-finale[data-burning] #paper-roll {
+    opacity: 0;
+    transition: opacity 0.65s ease;
+}
+#view-finale[data-burning] #parchment {
+    clip-path: var(--paper-clip, inset(0 0 var(--burn, 0%) 0));
+}
+#fire-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+@media (max-width: 650px) {
+    #parchment {
+        top: 25%;
+        height: 68%;
+        width: 86%;
+    }
+    #paper-roll {
+        width: 88%;
+    }
+    .paper-inner {
+        padding: 30px 28px;
+    }
+    .paper-inner #letter-text {
+        font-size: 1.04rem;
+        line-height: 1.45;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #paper-roll {
+        transition: none !important;
+    }
+}
